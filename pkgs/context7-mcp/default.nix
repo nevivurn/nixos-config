@@ -37,7 +37,7 @@ stdenv.mkDerivation (finalAttrs: {
       pnpmWorkspaces
       ;
     fetcherVersion = 4;
-    hash = "sha256-2Ept8VyfDXI4KCfyg4MC4GpGwPQn8M7GboG/ZR3MUb8=";
+    hash = "sha256-ZQipYpJejBul3M6aBHbJnXyYmR8Lc69DGji7OVDPyMo=";
   };
 
   env.CI = true;
