@@ -17,7 +17,7 @@ in
     inputs.self.nixosModules.graphical
 
     inputs.nixos-hardware.nixosModules.common-cpu-amd-pstate
-    inputs.nixos-hardware.nixosModules.common-gpu-intel
+    inputs.nixos-hardware.nixosModules.common-gpu-nvidia-nonprime
 
     ./services/backups.nix
     ./services/monitoring.nix
@@ -73,8 +73,6 @@ in
   ];
 
   ## Boot
-
-  boot.kernelParams = [ "iommu=pt" ];
 
   boot.initrd.systemd = {
     enable = true;
@@ -137,7 +135,7 @@ in
   environment.persistence = {
     "/persist".directories = [ "/etc/nixos" ];
     "/persist/cache".directories = [
-      "/home/nevivurn/.local/share/containers" # cannot be fuse
+      "/home/nevivurn/.local/share/containers"
       "/root/.cache"
       "/var/lib/bluetooth"
       "/var/lib/nixos"
@@ -155,7 +153,10 @@ in
     dockerSocket.enable = true;
   };
 
-  hardware.graphics.extraPackages = [ pkgs.intel-compute-runtime ];
+  hardware.nvidia = {
+    open = true;
+    modesetting.enable = true;
+  };
 
   # cooler pump
   services.udev.packages = [ pkgs.liquidctl ];

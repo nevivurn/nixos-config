@@ -1,7 +1,6 @@
 {
   lib,
   pkgs,
-  config,
   inputs,
   ...
 }:
@@ -52,6 +51,7 @@ in
       fsType = "vfat";
       options = [ "noatime" ];
     };
+
     "/nix" = {
       device = "rpool/local/nix";
       fsType = "zfs";
@@ -82,19 +82,6 @@ in
 
   ## Boot
 
-  # pci passthrough
-  boot.kernelParams = [
-    "iommu=pt"
-    "vfio-pci.ids=10de:2504,10de:228e"
-    "video=efifb:off"
-  ];
-  boot.kernelModules = [
-    "vfio"
-    "vfio_iommu_type1"
-    "vfio_pci"
-    "vfio_virqfd"
-  ];
-
   boot.initrd.systemd = {
     enable = true;
     services."zfs-rollback" = {
@@ -105,7 +92,7 @@ in
       unitConfig.DefaultDependencies = false;
       serviceConfig = {
         Type = "oneshot";
-        ExecStart = "${pkgs.zfs}/bin/zfs rollback rpool/local/root@empty";
+        ExecStart = "${lib.getExe pkgs.zfs} rollback rpool/local/root@empty";
       };
     };
   };
@@ -125,35 +112,16 @@ in
   networking.firewall.allowedTCPPorts = [ 7777 ];
   networking.firewall.allowedUDPPorts = [ 7777 ];
 
-  systemd.network = {
-    netdevs = {
-      "10-virbr" = {
-        netdevConfig = {
-          Name = "virbr0";
-          Kind = "bridge";
-        };
+  systemd.network.networks = {
+    "20-lan" = {
+      matchConfig.Type = "ether";
+      networkConfig = {
+        DHCP = "yes";
+        IPv6AcceptRA = true;
       };
-    };
-
-    networks = {
-      "10-uplink" = {
-        matchConfig.Type = "ether";
-        networkConfig = {
-          Bridge = "virbr0";
-        };
-        linkConfig.MTUBytes = 9000;
-      };
-
-      "20-lan" = {
-        matchConfig.Name = "virbr0";
-        networkConfig = {
-          DHCP = "ipv4";
-          IPv6AcceptRA = true;
-        };
-        dhcpV4Config.UseMTU = true;
-        dhcpV6Config.DUIDType = "link-layer";
-        ipv6AcceptRAConfig.UseMTU = true;
-      };
+      dhcpV4Config.UseMTU = true;
+      dhcpV6Config.DUIDType = "link-layer";
+      ipv6AcceptRAConfig.UseMTU = true;
     };
   };
 
@@ -171,10 +139,7 @@ in
 
   users.users.nevivurn = {
     isNormalUser = true;
-    extraGroups = [
-      "wheel"
-      "libvirtd"
-    ];
+    extraGroups = [ "wheel" ];
     hashedPasswordFile = "/persist/secrets/passwd-nevivurn";
   };
   home-manager.users.nevivurn = import ./home;
@@ -191,12 +156,10 @@ in
   environment.persistence = {
     "/persist".directories = [
       "/etc/nixos"
-      "/var/lib/libvirt"
       "/var/lib/qbittorrent"
     ];
     "/persist/cache".directories = [
       "/root/.cache"
-      "/var/cache/libvirt"
       "/var/lib/nixos"
       "/var/lib/systemd"
       "/var/log"
@@ -204,27 +167,4 @@ in
   };
 
   ## Other hardware-specific configuration
-
-  # for hw accel
-  hardware.graphics = {
-    enable = true;
-    extraPackages = [
-      pkgs.rocmPackages.clr
-      pkgs.rocmPackages.clr.icd
-    ];
-  };
-
-  # podman requires system-level config
-  virtualisation.podman = {
-    enable = true;
-    dockerCompat = true;
-    dockerSocket.enable = true;
-  };
-
-  # VMs
-  virtualisation.libvirtd = {
-    enable = true;
-    allowedBridges = [ "virbr0" ];
-    qemu.runAsRoot = false;
-  };
 }

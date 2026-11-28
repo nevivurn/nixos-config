@@ -178,10 +178,6 @@
     };
   };
 
-  home.packages = with pkgs; [
-    picocom
-  ];
-
   home.persistence."/persist" = {
     directories = [ "games" ];
   };

@@ -83,6 +83,7 @@ in
 
   home.sessionVariables = {
     NIXOS_OZONE_WL = "1";
+    WLR_RENDERER = "vulkan";
   };
 
   programs.password-store = {
@@ -165,6 +166,7 @@ in
         };
         DP-3 = {
           pos = "1920 0";
+          render_bit_depth = "10";
         };
       };
 

@@ -6,9 +6,11 @@
     pkg:
     builtins.elem (lib.getName pkg) [
       "7zz"
-      "uasm"
       "claude-code"
       "discord"
+      "nvidia-x11"
+      "nvidia-settings"
+      "uasm"
     ]
   );
 
