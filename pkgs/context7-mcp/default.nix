@@ -10,13 +10,13 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "context7-mcp";
-  version = "4.7.3";
+  version = "4.9.1";
 
   src = fetchFromGitHub {
     owner = "upstash";
     repo = "context7";
     tag = "@upstash/context7-mcp@${finalAttrs.version}";
-    hash = "sha256-5xcJ2MXa0K5PFWJpB6EooMFk3k+EpIslcFWu4WUQb38=";
+    hash = "sha256-DXSZ3EVEHiOtBzPdICj28WbdwNKMa+UbOd8H4Ym72T8=";
   };
 
   nativeBuildInputs = [
