@@ -182,7 +182,7 @@ in
           up = "k";
           down = "j";
 
-          term = "kitty";
+          term = "kitty -1";
 
           menu = "wofi --show run";
           passMenu = "PASSMENU_DMENU='wofi --show dmenu' PASSMENU_XDOTOOL='${lib.getExe pkgs.wtype} -s 100 -d 20 -' passmenu";
