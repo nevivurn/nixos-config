@@ -9,7 +9,7 @@ in
     ./hardware-configuration.nix
 
     inputs.self.nixosModules.default
-    ../../private/systems/giausar/default.nix
+    ../../private/systems/giausar
 
     ./services/openssh.nix
     ./services/nginx-sni-proxy.nix
