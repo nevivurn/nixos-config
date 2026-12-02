@@ -13,8 +13,8 @@
   imports = [ ];
 
   boot.initrd.availableKernelModules = [
-    "ahci"
-    "xhci_pci"
+    "ata_piix"
+    "uhci_hcd"
     "virtio_pci"
     "sr_mod"
     "virtio_blk"

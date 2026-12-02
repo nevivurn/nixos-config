@@ -27,7 +27,7 @@ in
       options = [ "zfsutil" ];
     };
     "/boot" = {
-      device = "/dev/disk/by-partuuid/3e3d0f0f-6b9c-4f52-abc7-8e516009b4fd";
+      device = "/dev/disk/by-partuuid/3fa306b0-8187-4123-ad0e-367fa0d18044";
       fsType = "vfat";
       options = [ "noatime" ];
     };
@@ -50,8 +50,21 @@ in
       neededForBoot = true;
     };
   };
+  swapDevices = [
+    {
+      device = "/dev/disk/by-partuuid/b3240fdc-58af-4e4a-aaf3-0ad26f780516";
+      randomEncryption = {
+        enable = true;
+        allowDiscards = true;
+      };
+    }
+  ];
 
   ## Boot
+
+  # force BIOS boot
+  boot.loader.systemd-boot.enable = lib.mkForce false;
+  boot.loader.grub.device = "/dev/vda";
 
   boot.zfs.devNodes = "/dev/disk/by-partuuid";
   boot.initrd.systemd = {
@@ -77,7 +90,7 @@ in
   networking.hostId = builtins.substring 0 8 machineId;
   networking.hostName = hostname;
   networking.domain = "nevi.network";
-  networking.timeServers = [ ];
+  networking.timeServers = [ "time.constant.com" ];
 
   systemd.network = {
     networks = {
