@@ -53,11 +53,7 @@
   programs.gpg.enable = true;
   services.gpg-agent = {
     enable = true;
-    enableSshSupport = true;
     pinentry.package = pkgs.pinentry-gnome3;
-    sshKeys = [
-      "9478FDDFE4E99B8BD79B4A0390432CE2B7E9F0B6" # taiyi
-    ];
   };
 
   programs.git.settings = {
@@ -73,6 +69,8 @@
     "rtr01.rtr.nevi.network".User = "vyos";
     "rtr02.rtr.nevi.network".User = "vyos";
   };
+
+  services.ssh-agent.enable = true;
 
   home.file.".config/containers/storage.conf".text = ''
     [storage]

@@ -10,10 +10,11 @@ deploy() {
 }
 
 hosts=(
-	taiyi.nevi.network
+	taiyi.home.nevi.network
 	athebyne.inf.nevi.network
 	giausar.prx.nevi.network
 	alrakis.prx.nevi.network
+	fafnir.priv.nevi.network
 )
 
 for host in "${hosts[@]}"; do

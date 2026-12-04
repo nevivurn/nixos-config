@@ -165,8 +165,6 @@
       ];
     };
 
-  programs.ssh.settings."*".CertificateFile = "${./../cert.pub}";
-
   programs.claude-code = {
     enable = true;
     package = pkgs.pkgsUnstable.claude-code;
