@@ -1,4 +1,8 @@
 let
-  keyPart = builtins.match "[^ ]+ [^ ]+ ([^\n]*)\n?" (builtins.readFile ../../allowed_signers);
+  lines = builtins.filter (l: builtins.isString l && l != "") (
+    builtins.split "\n" (builtins.readFile ../../allowed_signers)
+  );
+  # allowed_signers: <principal> <options> <keytype> <key> [comment]
+  keyParts = builtins.filter (m: m != null) (map (builtins.match "[^ ]+ [^ ]+ (.*)") lines);
 in
-[ ''cert-authority,principals="nevivurn" ${builtins.head keyPart}'' ]
+map (m: ''cert-authority,principals="nevivurn" ${builtins.head m}'') keyParts
