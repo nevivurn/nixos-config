@@ -12,7 +12,7 @@
     inputs.impermanence.nixosModules.impermanence
   ];
 
-  system.stateVersion = "26.05";
+  system.stateVersion = "26.11";
   system.nixos.tags = with inputs.self; [ sourceInfo.shortRev or sourceInfo.dirtyShortRev ];
 
   nixpkgs.config.allowUnfreePredicate = (
