@@ -3,7 +3,7 @@ set -euxo pipefail
 
 
 target="${1:-dry-activate}"
-cmd='nixos-rebuild --flake . --sudo'
+cmd='nixos-rebuild --sudo'
 
 deploy() {
 	$cmd --target-host "$1" "$target"
