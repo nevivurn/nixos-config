@@ -14,6 +14,7 @@
 
   system.stateVersion = "26.11";
   system.nixos.tags = with inputs.self; [ sourceInfo.shortRev or sourceInfo.dirtyShortRev ];
+  system.configurationRevision = with inputs.self; sourceInfo.rev or sourceInfo.dirtyRev or null;
 
   nixpkgs.config.allowUnfreePredicate = (
     pkg:
