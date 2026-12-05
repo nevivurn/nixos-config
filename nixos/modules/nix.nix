@@ -21,6 +21,7 @@
       "7zz"
       "claude-code"
       "discord"
+      "discord-unwrapped"
       "nvidia-x11"
       "nvidia-settings"
       "uasm"

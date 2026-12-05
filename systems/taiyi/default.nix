@@ -75,7 +75,6 @@ in
   ## Boot
 
   boot.initrd.systemd = {
-    enable = true;
     services."zfs-rollback" = {
       wantedBy = [ "initrd.target" ];
       requires = [ "zfs-import.target" ];

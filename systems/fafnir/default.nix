@@ -68,7 +68,6 @@ in
 
   boot.zfs.devNodes = "/dev/disk/by-partuuid";
   boot.initrd.systemd = {
-    enable = true;
     services."zfs-rollback" = {
       wantedBy = [ "initrd.target" ];
       requires = [ "zfs-import.target" ];

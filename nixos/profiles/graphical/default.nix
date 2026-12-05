@@ -5,7 +5,7 @@
   hardware.graphics.enable = true;
 
   programs.dconf.enable = true;
-  services.dbus.packages = [ pkgs.gcr ];
+  services.dbus.packages = [ pkgs.gcr_3 ];
 
   xdg.portal.wlr.enable = true;
   xdg.portal.config.common.default = "*";

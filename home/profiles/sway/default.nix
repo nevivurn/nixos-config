@@ -74,6 +74,7 @@ in
     gtk-toolbar-style = "GTK_TOOLBAR_TEXT";
   };
   home.pointerCursor = {
+    enable = true;
     package = pkgs.dracula-theme;
     name = "Dracula-cursors";
     gtk.enable = true;
