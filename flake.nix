@@ -131,62 +131,26 @@
         shell = import ./home/profiles/shell;
       };
 
-      nixosConfigurations = {
-        taiyi = lib.nixosSystem {
-          system = "x86_64-linux";
-          specialArgs = {
-            inherit inputs;
-          };
-          modules = [ ./systems/taiyi ];
-        };
-
-        athebyne = lib.nixosSystem {
-          system = "x86_64-linux";
-          specialArgs = {
-            inherit inputs;
-          };
-          modules = [ ./systems/athebyne ];
-        };
-
-        giausar = lib.nixosSystem {
-          system = "x86_64-linux";
-          specialArgs = {
-            inherit inputs;
-          };
-          modules = [ ./systems/giausar ];
-        };
-
-        alrakis = lib.nixosSystem {
-          system = "x86_64-linux";
-          specialArgs = {
-            inherit inputs;
-          };
-          modules = [ ./systems/alrakis ];
-        };
-
-        alsafi = lib.nixosSystem {
-          system = "x86_64-linux";
-          specialArgs = {
-            inherit inputs;
-          };
-          modules = [ ./systems/alsafi ];
-        };
-
-        fafnir = lib.nixosSystem {
-          system = "x86_64-linux";
-          specialArgs = {
-            inherit inputs;
-          };
-          modules = [ ./systems/fafnir ];
-        };
-
-        iso = lib.nixosSystem {
-          system = "x86_64-linux";
-          specialArgs = {
-            inherit inputs;
-          };
-          modules = [ ./systems/iso ];
-        };
-      };
+      nixosConfigurations =
+        let
+          hosts = [
+            "taiyi"
+            "athebyne"
+            "giausar"
+            "alrakis"
+            "alsafi"
+            "fafnir"
+            "iso"
+          ];
+        in
+        lib.genAttrs hosts (
+          name:
+          lib.nixosSystem {
+            specialArgs = {
+              inherit inputs;
+            };
+            modules = [ ./systems/${name} ];
+          }
+        );
     };
 }

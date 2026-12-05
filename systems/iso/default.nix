@@ -16,6 +16,7 @@
 
   ## Basic config
 
+  nixpkgs.hostPlatform = "x86_64-linux";
   time.timeZone = "Asia/Seoul";
 
   ## Users
