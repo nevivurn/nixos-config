@@ -13,7 +13,7 @@ jobs:
       FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: "true"
 
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
         with:
           ssh-key: ${{secrets.SSH_KEY}}
           submodules: "true"
@@ -24,8 +24,8 @@ jobs:
           ssh-agent -a $SSH_AUTH_SOCK > /dev/null
           ssh-add - <<< "$SSH_KEY"
 
-      - uses: NixOS/nix-installer-action@6b8548fe06acfb0155a50ab5d561accb215764cc
-      - uses: DeterminateSystems/flake-checker-action@v12
+      - uses: NixOS/nix-installer-action@v1
+      - uses: DeterminateSystems/flake-checker-action@v14
 
       - name: Check formatting
         run: nix fmt -- --ci
