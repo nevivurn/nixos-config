@@ -168,6 +168,10 @@
   programs.claude-code = {
     enable = true;
     package = pkgs.pkgsUnstable.claude-code;
+    settings.attribution = {
+      commit = "";
+      pr = "";
+    };
     mcpServers = {
       context7 = {
         type = "stdio";
