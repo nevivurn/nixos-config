@@ -112,16 +112,38 @@ in
   networking.firewall.allowedTCPPorts = [ 7777 ];
   networking.firewall.allowedUDPPorts = [ 7777 ];
 
-  systemd.network.networks = {
-    "20-lan" = {
-      matchConfig.Type = "ether";
-      networkConfig = {
-        DHCP = "yes";
-        IPv6AcceptRA = true;
+  systemd.network = {
+    netdevs."10-bond" = {
+      netdevConfig = {
+        Name = "bond0";
+        Kind = "bond";
       };
-      dhcpV4Config.UseMTU = true;
-      dhcpV6Config.DUIDType = "link-layer";
-      ipv6AcceptRAConfig.UseMTU = true;
+      bondConfig = {
+        Mode = "802.3ad";
+        TransmitHashPolicy = "layer3+4";
+      };
+    };
+    networks = {
+      "10-bond" = {
+        matchConfig = {
+          Type = "ether";
+          Driver = "ixgbe";
+        };
+        networkConfig.Bond = "bond0";
+      };
+      "20-lan" = {
+        matchConfig = {
+          Type = "bond";
+          Name = "bond0";
+        };
+        networkConfig = {
+          DHCP = "yes";
+          IPv6AcceptRA = true;
+        };
+        dhcpV4Config.UseMTU = true;
+        dhcpV6Config.DUIDType = "link-layer";
+        ipv6AcceptRAConfig.UseMTU = true;
+      };
     };
   };
 
