@@ -28,7 +28,6 @@ in
     ./services/openssh.nix
     ./services/postgresql.nix
     ./services/qbittorrent.nix
-    ./services/samba.nix
     ./services/smartd.nix
     ./services/synapse.nix
   ];
