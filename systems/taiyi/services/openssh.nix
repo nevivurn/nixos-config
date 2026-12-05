@@ -1,15 +1,18 @@
 {
   services.openssh = {
     enable = true;
-    settings.PasswordAuthentication = false;
+    settings = {
+      PasswordAuthentication = false;
+      HostKey = "/etc/ssh/ssh_host_mldsa44_ed25519_key";
+      HostCertificate = "/etc/ssh/ssh_host_mldsa44_ed25519_key-cert.pub";
+    };
   };
 
   environment.persistence = {
     "/persist".files = [
-      "/etc/ssh/ssh_host_ed25519_key"
-      "/etc/ssh/ssh_host_ed25519_key.pub"
-      "/etc/ssh/ssh_host_rsa_key"
-      "/etc/ssh/ssh_host_rsa_key.pub"
+      "/etc/ssh/ssh_host_mldsa44_ed25519_key"
+      "/etc/ssh/ssh_host_mldsa44_ed25519_key.pub"
+      "/etc/ssh/ssh_host_mldsa44_ed25519_key-cert.pub"
     ];
   };
 }
