@@ -31,5 +31,5 @@ jobs:
         run: nix fmt -- --ci
       - name: Check flake outputs
         env:
-          FLAKE: "git+ssh://git@github.com/${{ github.repository }}.git?ref=${{ github.ref }}&rev=${{ github.sha }}&submodules=1"
+          FLAKE: "git+ssh://git@github.com/${{ github.repository }}.git?ref=${{ github.ref }}&rev=${{ github.sha }}"
         run: nix flake check "$FLAKE" --no-build --all-systems --no-allow-import-from-derivation --option abort-on-warn true
