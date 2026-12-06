@@ -72,6 +72,7 @@ in
             --relative-fastresume \
             --webui-port=${toString cfg.webuiPort}
         '';
+        TimeoutStopSec = 1800;
 
         # Hardening
         CapabilityBoundingSet = "";
