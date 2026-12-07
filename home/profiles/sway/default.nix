@@ -63,6 +63,10 @@ in
     package = pkgs.dracula-theme;
     name = "Dracula";
   };
+  gtk.font = {
+    name = "Sans";
+    size = 11;
+  };
   gtk.gtk2.extraConfig = ''
     gtk-button-images = 0
     gtk-menu-images = 0
