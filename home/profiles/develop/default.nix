@@ -58,10 +58,9 @@
 
   programs.git.settings = {
     gpg.format = "ssh";
-    gpg.ssh.program = lib.getExe pkgs.ssh-keygen-gpg-wrapper;
-    gpg.ssh.defaultKeyCommand = "ssh-add -L";
     commit.gpgSign = true;
     tag.gpgSign = true;
+    user.signingKey = "~/.ssh/id_mldsa44_ed25519.pub";
     safe.directory = "/mnt/athebyne/share/pass";
   };
 
