@@ -113,7 +113,7 @@ in
   programs.bash.profileExtra = ''
     if [[ "$(tty)" == /dev/tty1 ]]; then
       trap -- 'systemctl --user stop graphical-session.target' EXIT
-      sway
+      sway --unsupported-gpu
       exit
     fi
   '';
