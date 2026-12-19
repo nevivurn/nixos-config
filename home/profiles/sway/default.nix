@@ -51,7 +51,7 @@ in
     thunderbird
     virt-manager
 
-    pkgsUnstable.discord
+    discord
     element-desktop
     pkgsUnstable.protonmail-bridge
 
