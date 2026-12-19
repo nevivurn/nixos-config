@@ -271,6 +271,8 @@ in
 
   ## Other hardware-specific configuration
 
+  services.fwupd.enable = true;
+
   services.tlp = {
     enable = true;
     settings = {

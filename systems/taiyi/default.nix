@@ -145,6 +145,8 @@ in
 
   ## Other hardware-specific configuration
 
+  services.fwupd.enable = true;
+
   # podman requires system-level config
   virtualisation.podman = {
     enable = true;
