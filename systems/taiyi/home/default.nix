@@ -16,77 +16,41 @@
     let
       a4k_A = [
         "Anime4K_Clamp_Highlights.glsl"
-        "Anime4K_Restore_CNN_M.glsl"
-        "Anime4K_Upscale_CNN_x2_M.glsl"
+        "Anime4K_Restore_CNN_VL.glsl"
+        "Anime4K_Upscale_CNN_x2_VL.glsl"
         "Anime4K_AutoDownscalePre_x2.glsl"
         "Anime4K_AutoDownscalePre_x4.glsl"
-        "Anime4K_Upscale_CNN_x2_S.glsl"
+        "Anime4K_Upscale_CNN_x2_M.glsl"
       ];
       a4k_B = [
         "Anime4K_Clamp_Highlights.glsl"
-        "Anime4K_Restore_CNN_Soft_M.glsl"
-        "Anime4K_Upscale_CNN_x2_M.glsl"
+        "Anime4K_Restore_CNN_Soft_VL.glsl"
+        "Anime4K_Upscale_CNN_x2_VL.glsl"
         "Anime4K_AutoDownscalePre_x2.glsl"
         "Anime4K_AutoDownscalePre_x4.glsl"
-        "Anime4K_Upscale_CNN_x2_S.glsl"
+        "Anime4K_Upscale_CNN_x2_M.glsl"
       ];
       a4k_C = [
         "Anime4K_Clamp_Highlights.glsl"
-        "Anime4K_Upscale_Denoise_CNN_x2_M.glsl"
+        "Anime4K_Upscale_Denoise_CNN_x2_VL.glsl"
         "Anime4K_AutoDownscalePre_x2.glsl"
         "Anime4K_AutoDownscalePre_x4.glsl"
-        "Anime4K_Upscale_CNN_x2_S.glsl"
-      ];
-      a4k_AA = [
-        "Anime4K_Clamp_Highlights.glsl"
-        "Anime4K_Restore_CNN_M.glsl"
         "Anime4K_Upscale_CNN_x2_M.glsl"
-        "Anime4K_Restore_CNN_S.glsl"
-        "Anime4K_AutoDownscalePre_x2.glsl"
-        "Anime4K_AutoDownscalePre_x4.glsl"
-        "Anime4K_Upscale_CNN_x2_S.glsl"
       ];
-      a4k_BB = [
-        "Anime4K_Clamp_Highlights.glsl"
-        "Anime4K_Restore_CNN_Soft_M.glsl"
-        "Anime4K_Upscale_CNN_x2_M.glsl"
-        "Anime4K_AutoDownscalePre_x2.glsl"
-        "Anime4K_AutoDownscalePre_x4.glsl"
-        "Anime4K_Restore_CNN_Soft_S.glsl"
-        "Anime4K_Upscale_CNN_x2_S.glsl"
-      ];
-      a4k_CA = [
-        "Anime4K_Clamp_Highlights.glsl"
-        "Anime4K_Upscale_Denoise_CNN_x2_M.glsl"
-        "Anime4K_AutoDownscalePre_x2.glsl"
-        "Anime4K_AutoDownscalePre_x4.glsl"
-        "Anime4K_Restore_CNN_S.glsl"
-        "Anime4K_Upscale_CNN_x2_S.glsl"
-      ];
-      fsr = [
-        "FSR.glsl"
+      artcnnShaders = [
+        "ArtCNN_C4F16.glsl"
+        "KrigBilateral.glsl"
         "SSimDownscaler.glsl"
+      ];
+      ravuShaders = [
+        "ravu-zoom-ar-r3.hook"
         "KrigBilateral.glsl"
       ];
       makeShader = shaders: lib.concatMapStringsSep ":" (s: "~~/shaders/${s}") shaders;
-      makeShaderHQ =
-        shaders:
-        makeShader (
-          builtins.map (builtins.replaceStrings
-            [
-              "_M."
-              "_S."
-            ]
-            [
-              "_VL."
-              "_M."
-            ]
-          ) shaders
-        );
     in
     {
       config = {
-        profile = "gpu-hq";
+        profile = "high-quality";
         vo = "gpu-next";
         gpu-api = "vulkan";
 
@@ -99,10 +63,9 @@
         dither-depth = "auto";
         dither = "fruit";
 
-        scale = "ewa_lanczos";
+        scale = "ewa_lanczossharp";
+        scale-antiring = 0.8;
         cscale = "ewa_lanczos";
-        scale-blur = 0.981251;
-        cscale-blur = 0.981251;
 
         tone-mapping = "hable";
         hdr-compute-peak = true;
@@ -112,18 +75,14 @@
         "CTRL+0" = ''no-osd change-list glsl-shaders clr ""; show-text "GLSL shaders cleared"'';
 
         "CTRL+1" =
-          ''no-osd change-list glsl-shaders set "${makeShaderHQ a4k_A}"; show-text "Anime4K: Mode A"'';
+          ''no-osd change-list glsl-shaders set "${makeShader a4k_A}"; show-text "Anime4K: Mode A"'';
         "CTRL+2" =
-          ''no-osd change-list glsl-shaders set "${makeShaderHQ a4k_B}"; show-text "Anime4K: Mode B"'';
+          ''no-osd change-list glsl-shaders set "${makeShader a4k_B}"; show-text "Anime4K: Mode B"'';
         "CTRL+3" =
-          ''no-osd change-list glsl-shaders set "${makeShaderHQ a4k_C}"; show-text "Anime4K: Mode C"'';
+          ''no-osd change-list glsl-shaders set "${makeShader a4k_C}"; show-text "Anime4K: Mode C"'';
         "CTRL+4" =
-          ''no-osd change-list glsl-shaders set "${makeShaderHQ a4k_AA}"; show-text "Anime4K: Mode AA"'';
-        "CTRL+5" =
-          ''no-osd change-list glsl-shaders set "${makeShaderHQ a4k_BB}"; show-text "Anime4K: Mode BB"'';
-        "CTRL+6" =
-          ''no-osd change-list glsl-shaders set "${makeShaderHQ a4k_CA}"; show-text "Anime4K: Mode CA"'';
-        "CTRL+7" = ''no-osd change-list glsl-shaders set "${makeShader fsr}"; show-text "FSR"'';
+          ''no-osd change-list glsl-shaders set "${makeShader artcnnShaders}"; show-text "ArtCNN"'';
+        "CTRL+5" = ''no-osd change-list glsl-shaders set "${makeShader ravuShaders}"; show-text "RAVU"'';
       };
     };
 
@@ -135,11 +94,17 @@
         hash = "sha256-9B6U+KEVlhUIIOrDauIN3aVUjZ/gQHjFArS4uf/BpaM=";
         stripRoot = false;
       };
-      fsr = pkgs.fetchgit {
-        name = "FSR";
-        url = "https://gist.github.com/agyild/82219c545228d70c5604f865ce0b0ce5";
-        rev = "2623d743b9c23f500ba086f05b385dcb1557e15d";
-        hash = "sha256-eNK+DOcFCFKbDBfjKjZwBtf4JKoN4UmwCEigeLoWBy0=";
+      artcnn = pkgs.fetchFromGitHub {
+        owner = "Artoriuz";
+        repo = "ArtCNN";
+        tag = "v1.6.2";
+        hash = "sha256-/cNJj7ah2Jux8pWGngPEjdhKRG1JsPBmb6EsJnQCCAM=";
+      };
+      prescalers = pkgs.fetchFromGitHub {
+        owner = "bjin";
+        repo = "mpv-prescalers";
+        rev = "b3f0a59d68f33b7162051ea5970a5169558f0ea2";
+        hash = "sha256-KfCFU3fa8Fr5G5zVqKS35CJBzTYMY72kep8+Kd0YIu4=";
       };
       # Do I have *any* idea what I'm doing? Of course not.
       SSimDownscaler = pkgs.fetchgit {
@@ -159,7 +124,8 @@
       name = "mpv-shaders";
       paths = [
         anime4k
-        fsr
+        "${artcnn}/GLSL"
+        "${prescalers}/gather"
         SSimDownscaler
         KrigBilateral
       ];
