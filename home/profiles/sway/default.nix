@@ -486,6 +486,7 @@ in
       WHEEL_DOWN = "ignore";
       WHEEL_LEFT = "ignore";
       WHEEL_RIGHT = "ignore";
+      MBTN_RIGHT = "cycle pause";
     };
   };
 
