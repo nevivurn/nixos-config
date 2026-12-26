@@ -14,6 +14,8 @@
       pv
       tree
 
+      glow
+
       unixtools.xxd
       yq-go
 
