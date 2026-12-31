@@ -199,11 +199,4 @@
     };
 
   programs.ssh.settings."*".CertificateFile = "${./../cert.pub}";
-
-  home.packages = with pkgs; [ pkgsUnstable.claude-code ];
-
-  home.persistence."/persist/cache" = {
-    files = [ ".claude.json" ];
-    directories = [ ".claude" ];
-  };
 }

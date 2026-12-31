@@ -131,26 +131,39 @@
       ];
     };
 
-  programs.claude-code = {
+  programs.mcp = {
     enable = true;
-    package = pkgs.pkgsUnstable.claude-code;
-    settings.attribution = {
-      commit = "";
-      pr = "";
-    };
-    mcpServers = {
+    servers = {
       context7 = {
-        type = "stdio";
         command = lib.getExe pkgs.context7-mcp;
       };
     };
+  };
+
+  programs.codex = {
+    enable = true;
+    package = pkgs.pkgsUnstable.codex;
+    enableMcpIntegration = true;
+
+    context = ''
+      For dependencies, use Nix
+    '';
+
+    settings = {
+      model = "gpt-6.2-sol";
+      model_reasoning_effort = "medium";
+
+      approval_policy = "on-request";
+      default_permissions = ":workspace";
+      tui.alternate_screen = "never";
+    };
+    profiles = { };
   };
 
   home.persistence."/persist" = {
     directories = [ "games" ];
   };
   home.persistence."/persist/cache" = {
-    files = [ ".claude.json" ];
-    directories = [ ".claude" ];
+    directories = [ ".codex" ];
   };
 }
